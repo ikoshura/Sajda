@@ -12,6 +12,81 @@ import AppKit
 import CoreText
 @testable import Sajda
 
+@MainActor
+final class AdhanAudioPlayerTests: XCTestCase {
+    func testCorruptAudioDoesNotConsumePrayerOrAnnouncePlayback() throws {
+        let audio = AdhanAudioPlayer(volume: 0)
+        defer { audio.stop() }
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".wav")
+        try Data("not an audio file".utf8).write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+
+        let observer = NotificationCenter.default.addObserver(forName: .adhanDidStart, object: audio, queue: nil) { _ in
+            XCTFail("A failed recording must not enable Stop Adhan")
+        }
+        audio.play(adhanType: .custom, customFilePath: file.absoluteString, prayerName: "Fajr")
+        NotificationCenter.default.removeObserver(observer)
+        XCTAssertNil(audio.currentPrayerName)
+        audio.play(adhanType: .defaultBeep, prayerName: "Fajr")
+        XCTAssertEqual(audio.currentPrayerName, "Fajr")
+    }
+
+    func testMissingFileOnlyFallsBackForPrayer() {
+        let audio = AdhanAudioPlayer(volume: 0)
+        defer { audio.stop() }
+        let path = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString).absoluteString
+        let finished = expectation(forNotification: .adhanPreviewDidFinish, object: audio)
+        audio.preview(adhanType: .custom, customFilePath: path)
+        XCTAssertFalse(audio.isPreviewPlayback)
+        wait(for: [finished], timeout: 1)
+        audio.play(adhanType: .custom, customFilePath: path, prayerName: "Asr")
+        XCTAssertEqual(audio.currentPrayerName, "Asr")
+    }
+
+    func testDuplicatePrayerAndManualStop() {
+        let audio = AdhanAudioPlayer(volume: 0)
+        let started = expectation(forNotification: .adhanDidStart, object: audio)
+        let stopped = expectation(forNotification: .adhanDidStop, object: audio)
+        started.assertForOverFulfill = true
+        stopped.assertForOverFulfill = true
+        audio.play(adhanType: .defaultBeep, prayerName: "Dhuhr")
+        audio.play(adhanType: .defaultBeep, prayerName: "Dhuhr")
+        audio.stop()
+        audio.stop()
+        audio.play(adhanType: .defaultBeep, prayerName: "Dhuhr")
+        XCTAssertNil(audio.currentPrayerName)
+        wait(for: [started, stopped], timeout: 1, enforceOrder: true)
+        audio.rearmPrayer("Dhuhr")
+        audio.play(adhanType: .defaultBeep, prayerName: "Dhuhr")
+        XCTAssertEqual(audio.currentPrayerName, "Dhuhr")
+        audio.stop()
+    }
+
+    func testPreviewReplacementSurvivesLateCompletion() async throws {
+        let audio = AdhanAudioPlayer(volume: 0)
+        defer { audio.stop() }
+        audio.preview(adhanType: .defaultBeep)
+        XCTAssertTrue(audio.isPreviewPlayback)
+        let finished = expectation(forNotification: .adhanPreviewDidFinish, object: audio)
+        audio.play(adhanType: .standardAzan3, prayerName: "Maghrib")
+        await fulfillment(of: [finished], timeout: 1)
+        XCTAssertFalse(audio.isPreviewPlayback)
+        let old = try XCTUnwrap(NSSound(contentsOf: URL(fileURLWithPath: "/System/Library/Sounds/Submarine.aiff"), byReference: false))
+        audio.sound(old, didFinishPlaying: true)
+        await Task.yield()
+        XCTAssertEqual(audio.currentPrayerName, "Maghrib")
+    }
+
+    func testBeepFinishesWithoutManualStop() async {
+        let audio = AdhanAudioPlayer(volume: 0)
+        defer { audio.stop() }
+        let finished = expectation(forNotification: .adhanDidStop, object: audio)
+        audio.play(adhanType: .defaultBeep, prayerName: "Isha")
+        await fulfillment(of: [finished], timeout: 5)
+        XCTAssertNil(audio.currentPrayerName)
+    }
+}
+
 final class SajdaTests: XCTestCase {
 
     override func setUpWithError() throws {
