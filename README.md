@@ -66,6 +66,7 @@ Pull requests are welcome. For bigger changes, please open an issue first.
 - [@novan](https://github.com/novan)
 - [@maddada](https://github.com/maddada)
 - [@sabuz796](https://github.com/sabuz796)
+- [@agungjsp](https://github.com/agungjsp)
 
 [![Contributors](https://contrib.rocks/image?repo=ikoshura/Sajda)](https://github.com/ikoshura/Sajda/graphs/contributors)
 
