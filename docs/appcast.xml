@@ -3,12 +3,18 @@
     <channel>
         <title>Sajda</title>
         <item>
-            <title>4.6.5</title>
-            <pubDate>Sat, 17 Oct 2026 05:52:40 +0700</pubDate>
-            <sparkle:version>49</sparkle:version>
-            <sparkle:shortVersionString>4.6.5</sparkle:shortVersionString>
+            <title>4.6.6</title>
+            <pubDate>Mon, 14 Dec 2026 02:45:52 +0700</pubDate>
+            <sparkle:version>50</sparkle:version>
+            <sparkle:shortVersionString>4.6.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/ikoshura/Sajda/releases/download/v4.6.5/Sajda-4.6.5.dmg" length="15901262" type="application/octet-stream" sparkle:edSignature="+Kd7Ee2813U1QCo5tr6bpPdoaXwsJgV/LpjHps2nLyYFUnwMh8N4ECGmhU5NdrzJs+y3AHixF1Dir3eHul8ZDQ=="/>
+            <description sparkle:format="markdown"><![CDATA[## Adhan playback fixes
+
+- Adhan no longer holds a power assertion that blocks idle sleep. The playback activity still prevents App Nap from pausing the audio, but your Mac can sleep normally again.
+- Fixed a case where a corrupt or missing adhan recording was reported as played, leaving "Stop Adhan" stuck and preventing the next trigger from trying again.
+- Added a recovery timer for missed playback completion callbacks, and cleaned up stale playback state and late callbacks from replaced sounds.
+]]></description>
+            <enclosure url="https://github.com/ikoshura/Sajda/releases/download/v4.6.6/Sajda-4.6.6.dmg" length="15905703" type="application/octet-stream" sparkle:edSignature="Zl7ZFZpVoPLxbwcNI+dkCfPo5MA0SZQnYVMq21X+Bm8MpMmrldt7iujEUHLISoWe6FQ0bc87H+3xjtvrgpdvAQ=="/>
         </item>
     </channel>
 </rss>
