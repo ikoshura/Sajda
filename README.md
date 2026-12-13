@@ -85,7 +85,6 @@ Thanks also to [@iMacLion](https://github.com/iMacLion) for testing releases and
 
 - [Adhan](https://github.com/batoulapps/Adhan): prayer time calculation (MIT)
 - [ColorSelector](https://github.com/jaywcjlove/ColorSelector): highlight colour picker (MIT)
-- [FluidMenuBarExtra](https://github.com/lfroms/fluid-menu-bar-extra): resizing menu bar window (MIT, vendored in `Sajda/FluidMenuBar/`)
 - [MacControlCenterUI](https://github.com/orchetect/MacControlCenterUI): Control Center style menu and controls (MIT, vendored; pulls in [MenuBarExtraAccess](https://github.com/orchetect/MenuBarExtraAccess), also MIT)
 - [NavigationStack](https://github.com/indieSoftware/NavigationStack): view navigation (MIT)
 - [Sparkle](https://sparkle-project.org): signed, notarized in-app updates (MIT)

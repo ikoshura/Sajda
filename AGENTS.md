@@ -45,7 +45,7 @@ Sajda/
 ├── LocationSearchResult.swift         # Location search result model
 ├── NavigationAnimation+Custom.swift   # Custom transition animations
 ├── NavigationAnimations.swift         # Animation helpers
-├── FluidMenuBar/                      # Custom menu bar extra implementation
+└── FluidMenuBar/                      # Vendored FluidMenuBarExtra code — unused (dead code)
 │   ├── FluidMenuBarExtra.swift
 │   ├── FluidMenuBarExtraStatusItem.swift
 │   ├── FluidMenuBarExtraWindow.swift
@@ -65,7 +65,7 @@ Sajda/
 | Persistence | `@AppStorage` (UserDefaults) |
 | Prayer calculation | [Adhan](https://github.com/batoulapps/Adhan) Swift package |
 | Location | CoreLocation, CLGeocoder |
-| Menu bar | Custom `FluidMenuBarExtra` (dynamically resizing) |
+| Menu bar | Native SwiftUI `MenuBarExtra` + `MacControlCenterUI` (`FluidMenuBarExtra/` is vendored dead code) |
 | Navigation | [NavigationStack](https://github.com/indieSoftware/NavigationStack) |
 | Notifications | UserNotifications framework |
 | Audio | AVAudioPlayer (bundled CAF + custom user files) |
@@ -134,7 +134,7 @@ xcodebuild \
 ### Code Organization
 - Files use `// MARK: -` section comments extensively (mostly in Indonesian-English mix)
 - Components: custom stepper, toggle, text field stepper extracted as reusable views
-- `FluidMenuBarExtra/` is a vendored dependency (subdirectory, not a Swift package)
+- `FluidMenuBarExtra/` is vendored dead code (subdirectory, not a Swift package); the app runs on native `MenuBarExtra` + `MacControlCenterUI`
 
 ### macOS Behaviors
 - App returns `false` from `applicationShouldTerminateAfterLastWindowClosed` — stays alive in menu bar
@@ -156,7 +156,6 @@ xcodebuild \
 ## Key Dependencies
 
 - **Adhan** — Go-based prayer time calculation library, consumed as Swift package
-- **FluidMenuBarExtra** — Custom menu bar window that dynamically resizes (vendored in `Sajda/FluidMenuBar/`)
 - **Sparkle 2** — In-app updates. The feed URL, EdDSA public key and the sandbox's Installer-launcher opt-in live in `Sajda/Info.plist` (`SUFeedURL`, `SUPublicEDKey`, `SUEnableInstallerLauncherService`); the Sandbox needs the `-spks`/`-spki` mach-lookup exceptions in `Sajda.entitlements`. `UpdateChecker` is only a SwiftUI-facing wrapper around `SPUUpdater`.
 - **iCloudStorage** — NavigationStack dependency for iCloud sync (NavigationStack itself is the primary nav dependency)
 
@@ -165,4 +164,3 @@ xcodebuild \
 - `PrayerTimeViewModel.swift` — 44KB, central nervous system of the app. Changes here ripple everywhere.
 - `AppDelegate.swift` — App lifecycle, menu bar setup, notification delegate, wake-from-sleep handler.
 - `LanguageManager.swift` — Method swizzling on `Bundle` for runtime language. Brittle; test carefully.
-- `FluidMenuBarExtra/` — Vendored fork. Changes should be deliberate and documented.

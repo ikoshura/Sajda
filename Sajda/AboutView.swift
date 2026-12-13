@@ -158,11 +158,6 @@ struct AboutView: View {
                 blurb: "Colour picker for the highlight colour (MIT)"
             ),
             Acknowledgement(
-                id: "FluidMenuBarExtra",
-                url: URL(string: "https://github.com/lfroms/fluid-menu-bar-extra")!,
-                blurb: "Dynamically resizing menu bar window (MIT, vendored)"
-            ),
-            Acknowledgement(
                 id: "MacControlCenterUI",
                 url: URL(string: "https://github.com/orchetect/MacControlCenterUI")!,
                 blurb: "Menu builder and controls that mimic macOS Control Center (MIT, vendored)"
